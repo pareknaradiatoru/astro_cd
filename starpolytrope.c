@@ -83,12 +83,13 @@ void getsph(double gamma, double *K, size_t nshells, double **array){
         }
 
     Kint += delta_k;
-    if(fabs(delta_k/Kint) < k_accuracy){
-        break;
-    }
+    if((previousval[0] + previousval[1]) == 1){
+        if(fabs(delta_k/Kint) < k_accuracy){
+            break;
+        }
 
     }
-
+    }
     for(int j=0; j<(nshells + 1); j++){
         array[0][j] = allarray[0][j] * massSI * pow(rSI, -3.0);
         array[1][j] = allarray[1][j] * massSI / rSI * pow(timeint, -2.0);
